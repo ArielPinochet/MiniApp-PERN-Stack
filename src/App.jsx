@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import './style.css'
 
-export default function App({ posts, filter, onFilter, onCreate, onDelete, loading, busy, error }) {
+export default function App({ posts, filter, onFilter, onCreate, onDelete, loading, loadFailed, busy, error }) {
   const [search, setSearch] = useState(filter)
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
-  const disabled = loading || busy
+  const disabled = loading || loadFailed || busy
   const valid = name.trim() && description.trim()
 
   function handleSearch(event) {
@@ -46,7 +46,7 @@ export default function App({ posts, filter, onFilter, onCreate, onDelete, loadi
 
       {error && <p role="alert">{error}</p>}
       <div className="list">
-        <table aria-label="Posts" aria-busy={disabled}>
+        <table aria-label="Posts" aria-busy={loading || busy}>
           <thead>
             <tr>
               <th scope="col">Nombre</th>

@@ -1,6 +1,6 @@
 import { legacy_createStore as createStore } from 'redux'
 
-const initial = { posts: [], filter: '', loading: true, busy: false, error: '' }
+const initial = { posts: [], filter: '', loading: true, loadFailed: false, busy: false, error: '' }
 
 function reducer(state = initial, { type, payload }) {
   switch (type) {
@@ -15,7 +15,7 @@ function reducer(state = initial, { type, payload }) {
     case 'deleted':
       return { ...state, busy: false, posts: state.posts.filter(p => p.id !== payload.id) }
     case 'failed':
-      return { ...state, busy: false, loading: false, error: payload }
+      return { ...state, busy: false, loadFailed: state.loading, loading: false, error: payload }
     default:
       return state
   }
@@ -28,7 +28,7 @@ async function request(type, path = '', options = {}) {
   try {
     const response = await fetch('/api/posts' + path, options)
     const payload = await response.json()
-    if (!response.ok) throw new Error(payload.error)
+    if (!response.ok) throw new Error(payload?.error || 'No se pudo procesar la solicitud.')
     store.dispatch({ type, payload })
     return true
   } catch (error) {
