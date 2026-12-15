@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f6f8fc;
+  color: #182946;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: min(960px, 92%);
+  margin: clamp(2rem, 8vh, 6rem) auto;
+}
+
+header, form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 { margin: 0; letter-spacing: -.04em; }
+header form { gap: .5rem; }
+header input { min-width: 0; }
+
+.list, .create {
+  margin-top: 1.5rem;
+  border: 1px solid #d8dfeb;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 8px #18294606;
+}
+
+.list { overflow: hidden; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { text-align: left; padding: .9rem 1.25rem; overflow-wrap: anywhere; }
+th:first-child { width: 28%; }
+th:last-child, td:last-child { width: 8rem; text-align: right; }
+thead { background: #eaf0fa; }
+tbody tr { border-top: 1px solid #e4e9f2; }
+tbody td { white-space: pre-wrap; color: #475773; }
+[role="status"] p { text-align: center; color: #52647c; margin: 3rem 1rem; }
+[role="alert"] { color: #b01d3b; }
+
+.create { padding: 1.25rem; align-items: flex-end; }
+label { flex: 1; min-width: 0; }
+label:last-of-type { flex: 2; }
+label, th, button { font-weight: 600; }
+label, thead { font-size: .9rem; }
+label > * { margin-top: .4rem; }
+
+input, textarea, button {
+  border-radius: 7px;
+  font: inherit;
+  font-size: 1rem;
+  padding: .65rem .85rem;
+  min-height: 2.875rem;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #aab9cf;
+  color: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+:focus-visible { outline: 3px solid #82acff; outline-offset: 2px; }
+button { cursor: pointer; background: #2251c6; color: white; border: none; font-weight: 600; }
+button:hover { background: #153b9f; }
+.delete { background: transparent; color: #b01d3b; padding: .35rem; font-size: .9rem; }
+.delete:hover { background: #fff0f1; }
+:disabled { cursor: not-allowed; opacity: .6; }
+
+@media (max-width: 650px) {
+  header, .create { flex-direction: column; align-items: stretch; }
+  th, td { padding: .6rem .4rem; font-size: .875rem; }
+  th:last-child, td:last-child { width: 5.5rem; }
+  .delete { padding-inline: .1rem; }
+}
