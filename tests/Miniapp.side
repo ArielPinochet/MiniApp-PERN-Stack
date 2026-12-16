@@ -1,0 +1,201 @@
+{
+  "id": "b27966dc-80f7-4207-93f2-e623875a1863",
+  "version": "2.0",
+  "name": "Miniapp",
+  "url": "http://localhost:5173",
+  "tests": [{
+    "id": "762c2f76-b5b9-49d8-b8c6-22cc7533e6a1",
+    "name": "Delete",
+    "commands": [{
+      "id": "139dc5d5-2095-48a4-856f-d06f531709b6",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "5b65c0ab-9dc3-41b0-9c03-7571d9a04e4e",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1364x718",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8e9b4be8-a2d9-4945-bb23-8eb9c7ae0298",
+      "comment": "",
+      "command": "click",
+      "target": "css=label > input",
+      "targets": [
+        ["css=label > input", "css:finder"],
+        ["xpath=(//input[@value=''])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='root']/main/form/label/input", "xpath:idRelative"],
+        ["xpath=//label/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0f1ae327-7392-4d85-9032-a9288300d5c3",
+      "comment": "",
+      "command": "type",
+      "target": "css=label > input",
+      "targets": [
+        ["css=label > input", "css:finder"],
+        ["xpath=//input[@value='Delete']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/main/form/label/input", "xpath:idRelative"],
+        ["xpath=//label/input", "xpath:position"]
+      ],
+      "value": "Delete"
+    }, {
+      "id": "b03bf71c-6255-4777-83e3-155bed668db6",
+      "comment": "",
+      "command": "click",
+      "target": "css=textarea",
+      "targets": [
+        ["css=textarea", "css:finder"],
+        ["xpath=//div[@id='root']/main/form/label[2]/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "dbe07039-5062-4bc5-b156-6211e2c27ebb",
+      "comment": "",
+      "command": "type",
+      "target": "css=textarea",
+      "targets": [
+        ["css=textarea", "css:finder"],
+        ["xpath=//div[@id='root']/main/form/label[2]/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "Delete this <--"
+    }, {
+      "id": "ff4cbac7-a94c-43bf-aeb3-b4f75505dd61",
+      "comment": "",
+      "command": "click",
+      "target": "css=form.create button[type=\"submit\"]",
+      "targets": [
+        ["css=button:nth-child(3)", "css:finder"],
+        ["xpath=(//button[@type='submit'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='root']/main/form/button", "xpath:idRelative"],
+        ["xpath=//main/form/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Crear post')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a4a901fb-2dd8-4ba8-a89d-5c69c4a64997",
+      "comment": "",
+      "command": "click",
+      "target": "css=button[aria-label=\"Eliminar Delete\"]",
+      "targets": [
+        ["css=tr:nth-child(1) .delete", "css:finder"],
+        ["xpath=//div[@id='root']/main/div/table/tbody/tr/td[2]/button", "xpath:idRelative"],
+        ["xpath=//td[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Eliminar')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "9881a758-e7c5-438c-9b46-8a620c020ed1",
+      "comment": "",
+      "command": "waitForElementNotPresent",
+      "target": "xpath=//tbody/tr[th[normalize-space(.)='Delete']]",
+      "targets": [],
+      "value": "30000"
+    }]
+  }, {
+    "id": "4c490b7b-e3e4-4203-b7ce-1cef49bf2bd8",
+    "name": "Post",
+    "commands": [{
+      "id": "fba32905-5c4c-41c5-aedf-e850a3eaa560",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b07794ff-eec3-4e14-9835-3d1b31bf7e18",
+      "comment": "",
+      "command": "click",
+      "target": "css=.create",
+      "targets": [
+        ["css=.create", "css:finder"],
+        ["xpath=//div[@id='root']/main/form", "xpath:idRelative"],
+        ["xpath=//main/form", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1cdec2b7-2834-4ff3-97a2-810a6530ab49",
+      "comment": "",
+      "command": "click",
+      "target": "css=label > input",
+      "targets": [
+        ["css=label > input", "css:finder"],
+        ["xpath=(//input[@value=''])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='root']/main/form/label/input", "xpath:idRelative"],
+        ["xpath=//label/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "66f4d0dd-85bf-463b-b1cd-482cfa53b8ee",
+      "comment": "",
+      "command": "type",
+      "target": "css=label > input",
+      "targets": [
+        ["css=label > input", "css:finder"],
+        ["xpath=//input[@value='Test']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/main/form/label/input", "xpath:idRelative"],
+        ["xpath=//label/input", "xpath:position"]
+      ],
+      "value": "Test"
+    }, {
+      "id": "1aa5e164-3a93-487e-81d3-c8c4cefa60d5",
+      "comment": "",
+      "command": "click",
+      "target": "css=textarea",
+      "targets": [
+        ["css=textarea", "css:finder"],
+        ["xpath=//div[@id='root']/main/form/label[2]/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cc883752-e9f6-4dfa-a17d-514dd315c13e",
+      "comment": "",
+      "command": "type",
+      "target": "css=textarea",
+      "targets": [
+        ["css=textarea", "css:finder"],
+        ["xpath=//div[@id='root']/main/form/label[2]/textarea", "xpath:idRelative"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": "New Test From Seledium Idle :D"
+    }, {
+      "id": "23d8658e-60ba-4ae7-9825-8eb9bba94f60",
+      "comment": "",
+      "command": "click",
+      "target": "css=form.create button[type=\"submit\"]",
+      "targets": [
+        ["css=button:nth-child(3)", "css:finder"],
+        ["xpath=(//button[@type='submit'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='root']/main/form/button", "xpath:idRelative"],
+        ["xpath=//main/form/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Crear post')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "55e13459-299c-46a7-b2bf-cdb63254e605",
+      "comment": "",
+      "command": "waitForElementPresent",
+      "target": "xpath=//tbody/tr[th[normalize-space(.)='Test']]",
+      "targets": [],
+      "value": "30000"
+    }]
+  }],
+  "suites": [{
+    "id": "01922975-b6d4-4a14-8f0d-7d0ec0c70e0c",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["762c2f76-b5b9-49d8-b8c6-22cc7533e6a1"]
+  }],
+  "urls": ["http://localhost:5173/"],
+  "plugins": []
+}
