@@ -1,27 +1,62 @@
-# MiniApp PERN Stack
+  # MiniApp PERN Stack
 
-Aplicación de publicaciones para el challenge de TCIT. Usa React y Redux en el cliente, Express en Node.js y PostgreSQL para la persistencia.
+Aplicación web para crear, listar, filtrar y eliminar publicaciones. Cada publicación tiene un nombre y una descripción. El filtro busca por nombre sin distinguir mayúsculas y las publicaciones se conservan al recargar la página.
+
+El cliente usa React, Redux y Vite. La API usa Node.js y Express, con PostgreSQL para la persistencia.
 
 ## Ejecutar en local
 
-1. Instala Node.js 24 y Docker con Compose. Si ya tienes PostgreSQL, puedes crear una base vacía y apuntar `DATABASE_URL` a ella.
-2. Copia `.env.example` a `.env` (`Copy-Item .env.example .env` en PowerShell o `cp .env.example .env` en Bash).
-3. Ejecuta `npm ci` y, si usas Docker, `docker compose up -d --wait`.
-4. Ejecuta `npm run api` y `npm run dev` en terminales separadas. Express aplica el esquema al iniciar y Vite redirige `/api` al puerto configurado en `.env`.
-5. Abre [http://localhost:5173](http://localhost:5173).
+Necesitas Node.js 24 y Docker con Compose. Si ya tienes PostgreSQL en ejecución, puedes usar una base vacía y configurar su conexión en `.env`.
+
+1. Clona el repositorio e instala las dependencias.
+
+   ```sh
+   git clone https://github.com/ArielPinochet/MiniApp-PERN-Stack.git
+   cd MiniApp-PERN-Stack
+   npm ci
+   ```
+
+2. Copia `.env.example` a `.env`. Usa `cp .env.example .env` en Bash o `Copy-Item .env.example .env` en PowerShell. Los valores de ejemplo funcionan con el servicio PostgreSQL incluido. Si usas otra instancia, cambia `DATABASE_URL` en `.env`.
+
+3. Si usas Docker, inicia PostgreSQL.
+
+   ```sh
+   docker compose up -d --wait
+   ```
+
+4. Desde la raíz del proyecto, ejecuta `npm run api` en una terminal y `npm run dev` en otra. La API crea la tabla `posts` al iniciar. Vite reenvía las solicitudes `/api` a Express en el puerto `3000` por defecto.
+
+5. Abre [http://localhost:5173](http://localhost:5173). Para probar el flujo, crea una publicación, búscala por nombre, recarga la página para comprobar que se conservó y elimínala.
 
 ## API
 
-| Método y ruta | Respuesta exitosa |
-| --- | --- |
-| `GET /api/posts` | `200` con todos los posts, del más reciente al más antiguo. |
-| `POST /api/posts` | `201` con el post creado. Recibe `name` y `description`. |
-| `DELETE /api/posts/:id` | `200` con el post eliminado. |
+La API recibe y devuelve JSON. El puerto predeterminado es `3000`.
 
-Cada post contiene `id`, `name` y `description`. La API devuelve `400` para datos inválidos y `404` al eliminar un post inexistente. El nombre y la descripción se recortan y deben contener texto.
+| Método y ruta | Entrada | Respuesta exitosa |
+| --- | --- | --- |
+| `GET /api/posts` | — | `200 OK` con las publicaciones ordenadas por ID descendente. Devuelve `[]` si la lista está vacía. |
+| `POST /api/posts` | Objeto JSON con `name` y `description` | `201 Created` con la publicación creada. |
+| `DELETE /api/posts/:id` | ID en la ruta, por ejemplo `/api/posts/7` | `200 OK` con la publicación eliminada. |
 
-La carga inicial sucede una vez al iniciar la vista. El filtro busca por nombre en Redux sin distinguir mayúsculas. Después de crear o eliminar, el cliente actualiza Redux con el objeto devuelto por la API. Al recargar se vuelve a leer PostgreSQL.
+Cada publicación devuelta contiene `id`, `name` y `description`. La API devuelve `400` para campos vacíos o un ID inválido, y `404` al intentar eliminar una publicación inexistente. Las respuestas de error incluyen el campo `error`.
 
-## Verificación
+## Pruebas
 
-Ejecuta `npm run build` para verificar la compilación. Para probar el flujo completo, inicia solo PostgreSQL, instala Chromium con `npx playwright install chromium` y ejecuta `npm test`. Playwright inicia la API y Vite y limpia el post que crea en la prueba. Se recomienda una base local de pruebas.
+Con PostgreSQL en ejecución y los servidores de la aplicación detenidos, ejecuta:
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+Playwright inicia la API y Vite en los puertos `3000` y `4173` por defecto. Usa una base local de pruebas. La suite comprueba la creación, el filtrado, la persistencia al recargar, la eliminación y el manejo de errores. También verifica que el navegador haga una sola solicitud de listado por carga de la página.
+
+Para verificar la compilación del frontend, ejecuta `npm run build`.
+
+## Estructura
+
+- [`src/`](src/) contiene la interfaz React y el estado de Redux.
+- [`server/`](server/) contiene la API Express y el esquema de PostgreSQL.
+- [`tests/`](tests/) contiene las pruebas automatizadas de Playwright.
+
+Al abrir la aplicación, Redux recibe la lista inicial. El filtro se aplica sobre esa lista en el navegador. Al crear o eliminar una publicación, Redux actualiza el estado con la respuesta de la API.
